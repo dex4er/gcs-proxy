@@ -39,6 +39,14 @@ tools:
       known_good_version: 1.17.0
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
+  # The plugin puts the system PATH after the linter's own, so actionlint
+  # finds a shellcheck installed on the machine and its findings would depend
+  # on where trunk runs.
+  definitions:
+    - name: actionlint
+      commands:
+        - name: lint
+          run: actionlint -format "{{json .}}" -shellcheck= ${target}
   enabled:
     - actionlint@1.17.1 # datasource=github-releases depName=kjanat/actionlint
     - git-diff-check
